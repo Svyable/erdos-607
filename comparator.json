@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos607.erdos_607"
+  ],
+  "definition_names": [
+    "IsAffineLine",
+    "Erdos607.instDecidableProp",
+    "Erdos607.Point",
+    "Erdos607.Line",
+    "Erdos607.pairLine",
+    "Erdos607.determinedLines",
+    "Erdos607.pointsOn",
+    "Erdos607.richness",
+    "Erdos607.multiplicitySpectrum",
+    "Erdos607.IsRealizableSpectrum",
+    "Erdos607.possibleSpectra",
+    "Erdos607.F"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 607: the number of line-multiplicity spectra of n points is exp(O(√n))"
+  description: >-
+    For a finite set P of points of the real plane, its multiplicity spectrum is the set of the
+    numbers of points of P on the lines that P determines, and F(n) is the number of spectra
+    realised by n-point sets. Erdős Problem 607 asks whether F(n) <= exp(O(√n)); Szemerédi and
+    Trotter proved that it is. This project contains a Lean proof that there is an absolute
+    constant C > 0 with F(n) <= exp(C √n) for all large n, with no hypothesis. The Lean proof is
+    Boris Alexeev's formalisation from his lean-proofs repository, ported without mathematical
+    change to a current Lean and Mathlib.
+  authors:
+    - "Boris Alexeev"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52C10", "05D99"]
+
+sources:
+  - title: "Extremal problems in discrete geometry"
+    authors:
+      - "Endre Szemerédi"
+      - "William T. Trotter Jr."
+    type: "paper"
+    location: "Combinatorica 3 (1983), 381-392"
+    relationship: "formalizes"
+    note: >-
+      Named in the original Lean file as the informal source ("Informal authors: Endre Szemerédi,
+      William T. Trotter Jr."). The original file describes its proof as the set-valued
+      specialisation of the Szemerédi-Trotter argument, using an elementary bound on very rich
+      lines and a dyadic counting argument. The submitter has not compared the Lean proof with the
+      paper line by line.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 607"
+    type: "other"
+    location: "https://www.erdosproblems.com/607"
+    relationship: "background"
+    note: "The problem as listed on the Erdős problems site."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos607.lean"
+    relationship: "adapts"
+    note: >-
+      This project is a port of that formalisation (Boris Alexeev's lean-proofs repository, Lean and
+      Mathlib v4.33.0, Apache 2.0): the file and its two local imports are copied, given the module
+      header, renamed from ErdosProblems.* and Util.* to Solution.*, and adapted to Mathlib
+      v4.35.0-rc2 by the changes listed in PORT-CHANGES.md and in the notice at the top of each changed
+      file. No statement and no definition was changed.
+  - id: "PALOMAR-2026-10-11-000015"
+    relationship: "other"
+    note: >-
+      An earlier registered entry for the same problem (Raphael Delors, raphaeldelors-code/palomar-erdos607).
+      Its main theorem takes the Colbourn-Phelps-Rödl bound on pairwise balanced designs as a
+      hypothesis; the theorem registered here has no hypothesis. The two projects share no code.
+
+status:
+  scope: >-
+    Formalized: the existence of an absolute constant C > 0 such that F(n) <= exp(C √n) for all
+    sufficiently large n, as the theorem Erdos607.erdos_607. Not formalized: the matching lower bound
+    F(n) >= exp(c √n).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-5.6 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        As recorded by Boris Alexeev in the header of the original file ("Formal authors: Codex,
+        GPT-5.6 Sol") and in data/sources.yaml of his repository. The submitter has no further
+        details of the tools, prompts, cost or time.
+      cost:
+        wall_time: "unknown"
+        spend_usd: "unknown"
+        hardware: "unknown"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The port only: a Claude Code agent, directed by the maintainer, wrote the script that copies
+        the files and adds the module header, fixed the build against Mathlib v4.35.0-rc2, cut the
+        statement and its definitions verbatim into Challenge.lean, and wrote the metadata.
+      cost:
+        wall_time: "under one hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "unknown"
+  notes: >-
+    The proof is AI-generated work published by Boris Alexeev. The port did not change any
+    statement, definition or proof idea.
+
+fidelity:
+  divergences: >-
+    Against the source: "F(n) <= exp(O(√n))" is read as the existence of one absolute constant C > 0
+    with F(n) <= exp(C √n) for all n beyond some threshold. Points are in EuclideanSpace ℝ (Fin 2);
+    the determined lines are the affine spans of pairs of distinct points of P; a spectrum is a
+    subset of {2, ..., n}. Against the original Lean file: none in the statement or the definitions.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The proof is checked by the Lean kernel; #print axioms on Erdos607.erdos_607 gives only propext,
+    Classical.choice and Quot.sound. Comparator checks that the theorem and each definition agree
+    between Challenge.lean and the Solution modules. No human has reviewed the mathematics of the
+    Lean proof for this submission.
+
+alignment:
+  namespace: "Erdos607"
+  statements:
+    - source: "Erdős Problem 607; Szemerédi and Trotter 1983"
+      lean: "Erdos607.erdos_607"
+      module: "Challenge"
+      status: "proved"
+      note: "The upper bound F(n) <= exp(C √n) for all large n."
+
+acknowledgements: >-
+  Boris Alexeev, for the formalisation and for agreeing to Palomar entries made on his behalf; Paul
+  Lezeau, who passed on that agreement; Daniel Veljjanoski, whose Erdős 1118 entry this layout follows;
+  Mathlib; the Erdős problems site and its contributors.
